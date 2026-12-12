@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When the Mountain Calls — The ASCII Roguelike</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; background: #0b0f14; color: #e8e3d3;
+    font-family: ui-monospace, "DejaVu Sans Mono", Menlo, Consolas, monospace; }
+  #wrap { max-width: 1280px; margin: 0 auto; padding: 10px 14px; }
+  header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+  h1 { font-size: 25px; margin: 2px 0 8px; letter-spacing: 1px; color: #ffd97a; }
+  h1 .sub { color: #9fd8c9; font-size: 15px; }
+  #seedline { font-size: 15px; color: #b9c7d6; white-space: nowrap; }
+  #seedline b { color: #fff; }
+  #cols { display: flex; gap: 14px; align-items: flex-start; }
+  #mapbox { background: #101820; border: 2px solid #35506b; border-radius: 8px; padding: 8px 10px; }
+  #map { margin: 0; font-size: 16px; line-height: 1.1; letter-spacing: 1px; white-space: pre; }
+  #side { flex: 1; min-width: 300px; display: flex; flex-direction: column; gap: 9px; }
+  .panel { background: #131d28; border: 1px solid #35506b; border-radius: 8px; padding: 6px 11px; }
+  .panel h2 { margin: 0 0 3px; font-size: 12.5px; letter-spacing: 2px; color: #8fb8dd; }
+  .panel p { margin: 2px 0; font-size: 15px; line-height: 1.3; }
+  #quest { border-color: #c9a227; background: #1d1a10; }
+  #quest p { font-size: 16.5px; }
+  #clue p { color: #a8e6cf; }
+  #danger { border-color: #b0503c; background: #211310; }
+  #danger p { font-size: 15.5px; }
+  .bar { height: 12px; background: #2a1414; border: 1px solid #6b3535; border-radius: 4px; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: linear-gradient(90deg, #d9534f, #f0ad4e); }
+  #log { margin-top: 8px; background: #0e141c; border: 1px solid #2c4258; border-radius: 8px;
+    padding: 6px 12px; font-size: 14.5px; line-height: 1.35; min-height: 58px; }
+  #log .old { color: #7d8fa3; }
+  footer { margin-top: 8px; font-size: 13.5px; color: #93a7ba; display: flex;
+    justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+  footer b { color: #d7e3ef; }
+  #overlay { position: fixed; inset: 0; display: none; align-items: center; justify-content: center;
+    background: rgba(4, 8, 12, 0.72); }
+  #overlay .card { background: #141d29; border: 3px solid #c9a227; border-radius: 12px;
+    padding: 26px 38px; max-width: 640px; text-align: center; }
+  #overlay h2 { margin: 0 0 10px; font-size: 34px; color: #ffd97a; }
+  #overlay p { font-size: 17px; line-height: 1.55; margin: 5px 0; }
+  #overlay .keys { color: #9fd8c9; margin-top: 14px; }
+  .you { color: #ffe45e; font-weight: bold; }
+  .wall { color: #5d748c; } .tree { color: #3f9e63; } .ice { color: #9fdcff; }
+  .bramble { color: #c65b8f; } .door { color: #e0a458; } .exit { color: #7dff9a; font-weight: bold; }
+  .clue { color: #a8e6cf; font-weight: bold; } .item { color: #ffd97a; font-weight: bold; }
+  .foe { color: #ff7a66; font-weight: bold; } .beast { color: #ff3b6b; font-weight: bold; }
+  .dim { opacity: 0.52; } .floor { color: #55697e; } .path { color: #8a7a5c; }
+  .rubble { color: #d98c4a; font-weight: bold; } .altar { color: #c792ff; font-weight: bold; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <header>
+    <h1>WHEN THE MOUNTAIN CALLS <span class="sub">· an ASCII roguelike</span></h1>
+    <div id="seedline"></div>
+  </header>
+  <div id="cols">
+    <div id="mapbox"><pre id="map" aria-label="ASCII map of the mountain pass"></pre></div>
+    <div id="side">
+      <section class="panel" id="quest"><h2>QUEST — ONE PER SEED</h2><p id="questText"></p></section>
+      <section class="panel" id="clue"><h2>TRUE CLUE</h2><p id="clueText"></p></section>
+      <section class="panel"><h2>ADVENTURER @</h2>
+        <p id="hpText"></p><div class="bar"><i id="hpBar"></i></div>
+        <p id="packText"></p>
+      </section>
+      <section class="panel"><h2>GEAR FOUND — IT GATES THE DANGER</h2><p id="gearText"></p></section>
+      <section class="panel" id="danger"><h2>ENCOUNTER — CHOOSE</h2><p id="dangerText"></p></section>
+    </div>
+  </div>
+  <div id="log" role="status" aria-live="polite"></div>
+  <footer>
+    <span><b>Move / bump-attack</b> arrows · WASD · hjkl &nbsp; <b>.</b> wait &amp; mend &nbsp;
+      <b>F</b> throw stone &nbsp; <b>E</b> eat herb &nbsp; <b>G</b> guard stance &nbsp; <b>X</b> use altar</span>
+    <span>Original ASCII art &amp; code — no asset pack used. Seed in URL: ?seed=7</span>
+  </footer>
+</div>
+<div id="overlay"><div class="card" id="overlayCard"></div></div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
